@@ -431,39 +431,39 @@
 
     let liveRankedOverride = null;
 
-    // レジェンド使用率基準データ（全ランク帯 / ダイヤ以上）
+    // レジェンド使用率基準データ（Apex Legends Status S31 リアルタイム統計: 全ランク帯 / ダイヤ・プレデター上位）
     const BASE_LEGENDS = [
-      { id: 'horizon', name: 'ホライゾン', role: 'スカーミッシャー', pickAll: 11.4, pickHigh: 14.8, winRate: 5.9, kd: 1.38, tier: 'S' },
-      { id: 'pathfinder', name: 'パスファインダー', role: 'スカーミッシャー', pickAll: 10.8, pickHigh: 11.9, winRate: 5.4, kd: 1.31, tier: 'S' },
-      { id: 'bangalore', name: 'バンガロール', role: 'アサルト', pickAll: 9.6, pickHigh: 13.7, winRate: 5.7, kd: 1.29, tier: 'S' },
-      { id: 'newcastle', name: 'ニューキャッスル', role: 'サポート', pickAll: 8.2, pickHigh: 12.6, winRate: 6.3, kd: 1.24, tier: 'S' },
-      { id: 'lifeline', name: 'ライフライン', role: 'サポート', pickAll: 8.9, pickHigh: 7.8, winRate: 5.5, kd: 1.12, tier: 'A' },
-      { id: 'octane', name: 'オクタン', role: 'スカーミッシャー', pickAll: 8.5, pickHigh: 5.1, winRate: 4.7, kd: 1.15, tier: 'A' },
-      { id: 'bloodhound', name: 'ブラッドハウンド', role: 'リコン', pickAll: 6.7, pickHigh: 7.4, winRate: 5.1, kd: 1.18, tier: 'A' },
-      { id: 'catalyst', name: 'カタリスト', role: 'コントローラー', pickAll: 4.9, pickHigh: 8.3, winRate: 5.8, kd: 1.22, tier: 'A' },
-      { id: 'conduit', name: 'コンジット', role: 'サポート', pickAll: 5.6, pickHigh: 6.2, winRate: 5.3, kd: 1.14, tier: 'A' },
-      { id: 'fuse', name: 'ヒューズ', role: 'アサルト', pickAll: 5.3, pickHigh: 4.6, winRate: 5.0, kd: 1.16, tier: 'B' },
-      { id: 'wraith', name: 'レイス', role: 'スカーミッシャー', pickAll: 5.1, pickHigh: 4.4, winRate: 4.8, kd: 1.17, tier: 'B' },
-      { id: 'wattson', name: 'ワットソン', role: 'コントローラー', pickAll: 3.4, pickHigh: 4.9, winRate: 5.6, kd: 1.19, tier: 'B' },
-      { id: 'crypto', name: 'クリプト', role: 'リコン', pickAll: 2.8, pickHigh: 4.5, winRate: 5.4, kd: 1.21, tier: 'B' },
-      { id: 'valkyrie', name: 'ヴァルキリー', role: 'スカーミッシャー', pickAll: 3.1, pickHigh: 2.9, winRate: 4.9, kd: 1.13, tier: 'B' },
-      { id: 'loba', name: 'ローバ', role: 'サポート', pickAll: 3.7, pickHigh: 2.7, winRate: 4.8, kd: 1.08, tier: 'B' },
+      { id: 'pathfinder', name: 'パスファインダー', role: 'スカーミッシャー', pickAll: 13.0, pickHigh: 20.5, winRate: 5.8, kd: 1.42, tier: 'S' },
+      { id: 'loba', name: 'ローバ', role: 'サポート', pickAll: 5.8, pickHigh: 17.9, winRate: 6.1, kd: 1.35, tier: 'S' },
+      { id: 'revenant', name: 'レヴナント', role: 'スカーミッシャー', pickAll: 5.7, pickHigh: 15.0, winRate: 5.9, kd: 1.39, tier: 'S' },
+      { id: 'octane', name: 'オクタン', role: 'スカーミッシャー', pickAll: 7.4, pickHigh: 11.0, winRate: 5.2, kd: 1.28, tier: 'S' },
+      { id: 'wraith', name: 'レイス', role: 'スカーミッシャー', pickAll: 6.7, pickHigh: 4.5, winRate: 5.1, kd: 1.24, tier: 'A' },
+      { id: 'madmaggie', name: 'マッドマギー', role: 'アサルト', pickAll: 6.6, pickHigh: 6.8, winRate: 5.4, kd: 1.31, tier: 'S' },
+      { id: 'lifeline', name: 'ライフライン', role: 'サポート', pickAll: 6.1, pickHigh: 5.2, winRate: 5.6, kd: 1.18, tier: 'A' },
+      { id: 'bangalore', name: 'バンガロール', role: 'アサルト', pickAll: 5.8, pickHigh: 5.4, winRate: 5.3, kd: 1.26, tier: 'A' },
+      { id: 'alter', name: 'オルター', role: 'スカーミッシャー', pickAll: 3.3, pickHigh: 4.6, winRate: 5.5, kd: 1.29, tier: 'A' },
+      { id: 'gibraltar', name: 'ジブラルタル', role: 'サポート', pickAll: 2.6, pickHigh: 3.8, winRate: 5.7, kd: 1.22, tier: 'A' },
+      { id: 'fuse', name: 'ヒューズ', role: 'アサルト', pickAll: 3.2, pickHigh: 2.4, winRate: 5.0, kd: 1.19, tier: 'B' },
+      { id: 'horizon', name: 'ホライゾン', role: 'スカーミッシャー', pickAll: 1.6, pickHigh: 2.4, winRate: 4.9, kd: 1.21, tier: 'B' },
+      { id: 'crypto', name: 'クリプト', role: 'リコン', pickAll: 2.5, pickHigh: 2.2, winRate: 6.2, kd: 1.27, tier: 'B' },
+      { id: 'seer', name: 'シア', role: 'リコン', pickAll: 2.3, pickHigh: 2.1, winRate: 5.4, kd: 1.23, tier: 'A' },
+      { id: 'catalyst', name: 'カタリスト', role: 'コントローラー', pickAll: 1.6, pickHigh: 2.0, winRate: 5.5, kd: 1.20, tier: 'A' },
     ];
 
-    // 武器使用率基準データ（全ランク帯 / ダイヤ以上）
+    // 武器使用率基準データ（Apex Legends Status S31 リアルタイム統計・キル/ダウンシェア＆メタ基準）
     const BASE_WEAPONS = [
-      { id: 'nemesis', name: 'ネメシス バーストAR', category: 'AR', ammo: 'エネルギー', pickAll: 14.2, pickHigh: 17.5, avgDmg: 438, tier: 'S' },
-      { id: 'r301', name: 'R-301 カービン', category: 'AR', ammo: 'ライト', pickAll: 13.6, pickHigh: 11.4, avgDmg: 392, tier: 'S' },
-      { id: 'volt', name: 'ボルト SMG', category: 'SMG', ammo: 'エネルギー', pickAll: 11.8, pickHigh: 13.9, avgDmg: 375, tier: 'S' },
-      { id: 'flatline', name: 'VK-47 フラットライン', category: 'AR', ammo: 'ヘビー', pickAll: 10.9, pickHigh: 12.8, avgDmg: 415, tier: 'S' },
-      { id: 'hemlok', name: 'ヘムロック バーストAR', category: 'AR', ammo: 'ヘビー', pickAll: 8.7, pickHigh: 10.6, avgDmg: 424, tier: 'A' },
-      { id: 'mastiff', name: 'マスティフ ショットガン', category: 'SG', ammo: 'ショットガン', pickAll: 7.4, pickHigh: 9.8, avgDmg: 348, tier: 'A' },
-      { id: 'car', name: 'C.A.R. SMG', category: 'SMG', ammo: 'ライト/ヘビー', pickAll: 7.1, pickHigh: 8.2, avgDmg: 361, tier: 'A' },
-      { id: 'g7', name: 'G7 スカウト', category: 'マークスマン', ammo: 'ライト', pickAll: 6.3, pickHigh: 7.5, avgDmg: 410, tier: 'A' },
-      { id: '3030', name: '30-30 リピーター', category: 'マークスマン', ammo: 'ヘビー', pickAll: 5.5, pickHigh: 6.4, avgDmg: 402, tier: 'A' },
-      { id: 'peacekeeper', name: 'ピースキーパー', category: 'SG', ammo: 'ショットガン', pickAll: 5.2, pickHigh: 6.1, avgDmg: 336, tier: 'B' },
-      { id: 'spitfire', name: 'M600 スピットファイア', category: 'LMG', ammo: 'ライト', pickAll: 4.8, pickHigh: 3.1, avgDmg: 368, tier: 'B' },
-      { id: 'sentinel', name: 'センチネル', category: 'SR', ammo: 'スナイパー', pickAll: 4.5, pickHigh: 4.7, avgDmg: 389, tier: 'B' },
+      { id: 'car', name: 'C.A.R. SMG', category: 'SMG', ammo: 'ライト/ヘビー', pickAll: 16.4, pickHigh: 22.8, avgDmg: 446, tier: 'S' },
+      { id: 'nemesis', name: 'ネメシス バーストAR', category: 'AR', ammo: 'エネルギー', pickAll: 14.8, pickHigh: 18.0, avgDmg: 458, tier: 'S' },
+      { id: 'prowler', name: 'プラウラー バーストPDW', category: 'SMG', ammo: 'ヘビー', pickAll: 9.6, pickHigh: 11.4, avgDmg: 412, tier: 'S' },
+      { id: 'tripletake', name: 'トリプルテイク', category: 'マークスマン', ammo: 'エネルギー', pickAll: 8.5, pickHigh: 9.2, avgDmg: 434, tier: 'S' },
+      { id: 'hemlok', name: 'ヘムロック バーストAR', category: 'AR', ammo: 'ヘビー', pickAll: 7.9, pickHigh: 8.6, avgDmg: 428, tier: 'A' },
+      { id: 'lstar', name: 'L-スター EMG', category: 'LMG', ammo: 'エネルギー', pickAll: 6.4, pickHigh: 7.1, avgDmg: 405, tier: 'S' },
+      { id: 'volt', name: 'ボルト SMG', category: 'SMG', ammo: 'エネルギー', pickAll: 6.1, pickHigh: 6.5, avgDmg: 388, tier: 'A' },
+      { id: 'flatline', name: 'VK-47 フラットライン', category: 'AR', ammo: 'ヘビー', pickAll: 5.8, pickHigh: 5.4, avgDmg: 415, tier: 'S' },
+      { id: 'havoc', name: 'ハボックライフル', category: 'AR', ammo: 'エネルギー', pickAll: 4.7, pickHigh: 4.9, avgDmg: 419, tier: 'A' },
+      { id: 'mastiff', name: 'マスティフ ショットガン', category: 'SG', ammo: 'ショットガン', pickAll: 4.3, pickHigh: 4.6, avgDmg: 364, tier: 'A' },
+      { id: '3030', name: '30-30 リピーター', category: 'マークスマン', ammo: 'ヘビー', pickAll: 4.1, pickHigh: 4.8, avgDmg: 422, tier: 'S' },
+      { id: 'r301', name: 'R-301 カービン', category: 'AR', ammo: 'ライト', pickAll: 3.9, pickHigh: 2.8, avgDmg: 372, tier: 'B' },
     ];
 
     // アプリ状態管理
@@ -816,7 +816,7 @@
         const controller = new AbortController();
         const timerId = setTimeout(() => controller.abort(), 5000);
 
-        const [mapResponse, newsResponse, statusPageResponse] = await Promise.all([
+        const [mapResponse, newsResponse, statusPageResponse, metaPageResponse] = await Promise.all([
           fetch('https://api.mozambiquehe.re/maprotation?version=2&auth=demo', {
             signal: controller.signal,
           }).catch(() => null),
@@ -824,6 +824,9 @@
             signal: controller.signal,
           }).catch(() => null),
           fetch('https://apexlegendsstatus.com/current-map', {
+            signal: controller.signal,
+          }).catch(() => null),
+          fetch('https://apexlegendsstatus.com/game-stats/legends-pick-rates', {
             signal: controller.signal,
           }).catch(() => null),
         ]);
@@ -871,6 +874,38 @@
 
         if (newsResponse && newsResponse.ok) {
           await newsResponse.json().catch(() => null);
+        }
+
+        if (metaPageResponse && metaPageResponse.ok) {
+          const metaHtml = await metaPageResponse.text().catch(() => '');
+          const legendMap = {
+            Pathfinder: 'pathfinder',
+            Loba: 'loba',
+            Revenant: 'revenant',
+            Octane: 'octane',
+            Wraith: 'wraith',
+            'Mad Maggie': 'madmaggie',
+            Lifeline: 'lifeline',
+            Bangalore: 'bangalore',
+            Alter: 'alter',
+            Gibraltar: 'gibraltar',
+            Fuse: 'fuse',
+            Horizon: 'horizon',
+            Crypto: 'crypto',
+            Seer: 'seer',
+            Catalyst: 'catalyst',
+          };
+          Object.entries(legendMap).forEach(([enName, id]) => {
+            const regex = new RegExp(`${enName}[\\s\\S]{0,120}?(\\d+(?:\\.\\d+)?)%`, 'i');
+            const m = metaHtml.match(regex);
+            if (m && m[1]) {
+              const target = BASE_LEGENDS.find((l) => l.id === id);
+              if (target) {
+                target.pickAll = Number(m[1]);
+                updatedFromLive = true;
+              }
+            }
+          });
         }
       } catch (_err) {
         // ネットワーク/CORS制限時はJST公式周期計算へ自動フォールバック
